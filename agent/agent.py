@@ -1,4 +1,5 @@
-from environment.world import world
+from environment import world
 
 
-print(world.get_symbol(world, 3,3))
+print("Creating world...")
+print(world.get_symbol(world, 0, 0))  # Example usage of get_symbol function
