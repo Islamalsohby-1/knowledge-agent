@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1480" viewBox="0 0 1600 1480" role="img" aria-labelledby="title description">
+  <title id="title">Knowledge Agent: Current Algorithm</title>
+  <desc id="description">Architecture and flow of the current grid world, sensor perception, agent observations and movement validation, with current limitations and tests.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6f8fc"/>
+      <stop offset="1" stop-color="#eaf0f8"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M1,1 L11,6 L1,11 Z" fill="#62748a"/>
+    </marker>
+    <marker id="arrowBlue" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M1,1 L11,6 L1,11 Z" fill="#3972bd"/>
+    </marker>
+    <style>
+      text { font-family: "Segoe UI", Arial, sans-serif; fill: #17263c; }
+      .title { font-size: 38px; font-weight: 700; }
+      .subtitle { font-size: 19px; fill: #53657c; }
+      .section { font-size: 24px; font-weight: 700; }
+      .card-title { font-size: 21px; font-weight: 700; }
+      .body { font-size: 17px; fill: #33475f; }
+      .small { font-size: 15px; fill: #52657b; }
+      .number { font-size: 16px; font-weight: 700; fill: #ffffff; }
+      .card { fill: #ffffff; stroke: #d3dce8; stroke-width: 2; }
+      .world { stroke: #4a8b75; }
+      .sensor { stroke: #8171c5; }
+      .agent { stroke: #3972bd; }
+      .action { stroke: #d58a3d; }
+      .arrow { fill: none; stroke: #62748a; stroke-width: 3; marker-end: url(#arrow); }
+      .blue-arrow { fill: none; stroke: #3972bd; stroke-width: 3; marker-end: url(#arrowBlue); }
+    </style>
+  </defs>
+
+  <rect width="1600" height="1480" fill="url(#background)"/>
+
+  <text x="800" y="58" text-anchor="middle" class="title">KNOWLEDGE AGENT</text>
+  <text x="800" y="92" text-anchor="middle" class="subtitle">Current algorithm: world truth → sensor interpretation → observation → knowledge memory</text>
+
+  <text x="70" y="143" class="section">Architecture</text>
+  <rect x="70" y="164" width="335" height="142" rx="18" class="card world"/>
+  <text x="95" y="201" class="card-title">1. World truth</text>
+  <text x="95" y="235" class="body">10 × 10 grid of cells</text>
+  <text x="95" y="263" class="body">Terrain, objects, start, goal</text>
+  <text x="95" y="289" class="small">environment/world.py + geometry.py</text>
+
+  <path d="M405 235 H435" class="arrow"/>
+
+  <rect x="445" y="164" width="335" height="142" rx="18" class="card sensor"/>
+  <text x="470" y="201" class="card-title">2. Sensor</text>
+  <text x="470" y="235" class="body">Reads cell + Moore neighbors</text>
+  <text x="470" y="263" class="body">Returns objects and clues</text>
+  <text x="470" y="289" class="small">agent/sensors.py</text>
+
+  <path d="M780 235 H810" class="arrow"/>
+
+  <rect x="820" y="164" width="335" height="142" rx="18" class="card agent"/>
+  <text x="845" y="201" class="card-title">3. Agent</text>
+  <text x="845" y="235" class="body">Maintains position; acts</text>
+  <text x="845" y="263" class="body">Builds Observation</text>
+  <text x="845" y="289" class="small">agent/agent.py</text>
+
+  <path d="M1155 235 H1185" class="arrow"/>
+
+  <rect x="1195" y="164" width="335" height="142" rx="18" class="card sensor"/>
+  <text x="1220" y="201" class="card-title">4. KnowledgeBase</text>
+  <text x="1220" y="235" class="body">Remembers known facts</text>
+  <text x="1220" y="263" class="body">CNF model-checks each type</text>
+  <text x="1220" y="289" class="small">knowledge/*.py</text>
+
+  <text x="70" y="362" class="section">Perception algorithm</text>
+  <text x="850" y="362" class="section">Movement algorithm</text>
+
+  <rect x="70" y="386" width="700" height="90" rx="16" class="card agent"/>
+  <circle cx="103" cy="431" r="20" fill="#3972bd"/>
+  <text x="103" y="437" text-anchor="middle" class="number">1</text>
+  <text x="138" y="423" class="card-title">Agent.perceive()</text>
+  <text x="138" y="451" class="body">Pass the agent's current (row, column) to Sensor.</text>
+
+  <path d="M420 476 V500" class="arrow"/>
+
+  <rect x="70" y="510" width="330" height="138" rx="16" class="card sensor"/>
+  <circle cx="103" cy="548" r="20" fill="#8171c5"/>
+  <text x="103" y="554" text-anchor="middle" class="number">2</text>
+  <text x="138" y="545" class="card-title">Read current cell</text>
+  <text x="96" y="583" class="body">Keep its terrain and objects.</text>
+  <text x="96" y="611" class="body">Hide "mine" from visible objects.</text>
+  <text x="96" y="635" class="small">This is the cell the agent occupies.</text>
+
+  <rect x="420" y="510" width="350" height="138" rx="16" class="card sensor"/>
+  <circle cx="453" cy="548" r="20" fill="#8171c5"/>
+  <text x="453" y="554" text-anchor="middle" class="number">3</text>
+  <text x="488" y="545" class="card-title">Find Moore neighbors</text>
+  <text x="446" y="583" class="body">Try row/column offsets -1, 0, +1.</text>
+  <text x="446" y="611" class="body">Skip (0, 0); discard off-grid cells.</text>
+  <text x="446" y="635" class="small">Up to 8 cells, including diagonals.</text>
+
+  <path d="M235 648 V672 H420" class="arrow"/>
+  <path d="M595 648 V672 H420" class="arrow"/>
+
+  <rect x="70" y="684" width="700" height="112" rx="16" class="card sensor"/>
+  <circle cx="103" cy="722" r="20" fill="#8171c5"/>
+  <text x="103" y="728" text-anchor="middle" class="number">4</text>
+  <text x="138" y="720" class="card-title">Interpret neighboring objects as clues</text>
+  <text x="100" y="756" class="body">"dog nearby" → dog candidates; "grenade nearby" → grenade candidates.</text>
+  <text x="100" y="781" class="small">A clue suggests candidates; it does not identify the exact cell.</text>
+
+  <path d="M420 796 V819" class="arrow"/>
+
+  <rect x="70" y="829" width="700" height="91" rx="16" class="card sensor"/>
+  <circle cx="103" cy="874" r="20" fill="#8171c5"/>
+  <text x="103" y="880" text-anchor="middle" class="number">5</text>
+  <text x="138" y="866" class="card-title">SensorReading</text>
+  <text x="138" y="895" class="body">Returns terrain, visible objects, and a set of clues.</text>
+
+  <path d="M420 920 V943" class="blue-arrow"/>
+
+  <rect x="70" y="953" width="700" height="112" rx="16" class="card agent"/>
+  <circle cx="103" cy="991" r="20" fill="#3972bd"/>
+  <text x="103" y="997" text-anchor="middle" class="number">6</text>
+  <text x="138" y="989" class="card-title">Store Observation, then check CNF constraints</text>
+  <text x="100" y="1025" class="body">Known walls/safe cells and observed objects constrain type-specific clue clauses.</text>
+  <text x="100" y="1051" class="small">Model checking reports possible, entailed, and impossible clue sources.</text>
+
+  <rect x="850" y="386" width="680" height="90" rx="16" class="card action"/>
+  <circle cx="883" cy="431" r="20" fill="#d58a3d"/>
+  <text x="883" y="437" text-anchor="middle" class="number">1</text>
+  <text x="918" y="423" class="card-title">Agent.act(action)</text>
+  <text x="918" y="451" class="body">Accepts "up", "right", "down", or "left".</text>
+
+  <path d="M1190 476 V500" class="arrow"/>
+
+  <rect x="850" y="510" width="680" height="105" rx="16" class="card action"/>
+  <circle cx="883" cy="552" r="20" fill="#d58a3d"/>
+  <text x="883" y="558" text-anchor="middle" class="number">2</text>
+  <text x="918" y="548" class="card-title">Validate and calculate</text>
+  <text x="918" y="579" class="body">Unknown action → ValueError. Otherwise add its row/column offset.</text>
+  <text x="918" y="603" class="small">This gives a candidate destination; position has not changed yet.</text>
+
+  <path d="M1190 615 V639" class="arrow"/>
+
+  <rect x="850" y="649" width="680" height="115" rx="16" class="card world"/>
+  <circle cx="883" cy="695" r="20" fill="#4a8b75"/>
+  <text x="883" y="701" text-anchor="middle" class="number">3</text>
+  <text x="918" y="693" class="card-title">Ask World.is_valid_position(candidate)</text>
+  <text x="918" y="727" class="body">Valid means inside grid and not a wall.</text>
+  <text x="918" y="752" class="small">Other hazards do not block movement in the current code.</text>
+
+  <path d="M1190 764 V787 H1010 V809" class="arrow"/>
+  <path d="M1190 787 H1370 V809" class="arrow"/>
+  <text x="1050" y="803" text-anchor="middle" class="small">No</text>
+  <text x="1335" y="803" text-anchor="middle" class="small">Yes</text>
+
+  <rect x="850" y="819" width="320" height="119" rx="16" class="card world"/>
+  <text x="880" y="856" class="card-title">Blocked</text>
+  <text x="880" y="887" class="body">Stay in current cell.</text>
+  <text x="880" y="916" class="body">Return False.</text>
+
+  <rect x="1210" y="819" width="320" height="119" rx="16" class="card agent"/>
+  <text x="1240" y="856" class="card-title">Valid move</text>
+  <text x="1240" y="887" class="body">Update agent position.</text>
+  <text x="1240" y="916" class="body">Return True.</text>
+
+  <text x="800" y="790" text-anchor="middle" class="small">destination accepted?</text>
+
+  <rect x="70" y="1110" width="1460" height="265" rx="20" fill="#ffffff" stroke="#cbd6e4" stroke-width="2"/>
+  <text x="105" y="1155" class="section">Current scope and how to verify it</text>
+  <text x="105" y="1196" class="body">• World, sensor, agent, knowledge, and CNF inference are implemented; 36 tests cover them.</text>
+  <text x="105" y="1231" class="body">• No dog-count assumption is made; unknown cells outside clue constraints remain unknown.</text>
+  <text x="105" y="1266" class="body">• Inference does not choose actions yet; route planning, risk scoring, BFS/DFS/A* remain future work.</text>
+  <rect x="105" y="1294" width="760" height="54" rx="12" fill="#edf3fb"/>
+  <text x="130" y="1328" class="body" font-weight="700">Run all tests: python -m unittest discover -s tests -v</text>
+  <rect x="895" y="1294" width="590" height="54" rx="12" fill="#edf7f2"/>
+  <text x="920" y="1328" class="body" font-weight="700">Test file: tests/test_simulation.py</text>
+</svg>
